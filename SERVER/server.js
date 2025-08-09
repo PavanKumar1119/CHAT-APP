@@ -53,12 +53,13 @@ app.use("/api/status", (req, res) => res.send("Server is running"));
 app.use("/api/auth", userRouter);
 app.use("/api/messages", messageRouter);
 
-//Connect to MongoDB
-await connectDB();
+//version for Render
+// Connect DB and start server
 
-if (process.env.NODE_ENV !== "production") {
+const startServer = async () => {
+  await connectDB();
   const PORT = process.env.PORT || 5000;
-  server.listen(PORT, () => console.log("Server is running on port " + PORT));
-}
-// Export the server for vercel
-export default server;
+  server.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+};
+
+startServer();
